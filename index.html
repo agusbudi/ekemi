@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EKEMI — France Alumni Indonesia Innovation Challenge 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-fr: #002395;
+    --red-fr: #ED2939;
+    --white: #FAFAF8;
+    --cream: #F5F0E8;
+    --ink: #0D0D0D;
+    --ink-light: #3A3A3A;
+    --gold: #C9A84C;
+    --teal: #0A7A8F;
+    --teal-light: #E0F4F7;
+    --border: rgba(13,13,13,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-flag {
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .flag-stripe { width: 6px; height: 28px; border-radius: 2px; }
+  .flag-stripe.b { background: var(--blue-fr); }
+  .flag-stripe.w { background: var(--white); border: 1px solid var(--border); }
+  .flag-stripe.r { background: var(--red-fr); }
+
+  .nav-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    line-height: 1.3;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-fr); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--teal-light);
+    border: 1px solid var(--teal);
+    border-radius: 2rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    max-width: 440px;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-meta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 2rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .meta-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    opacity: 0.7;
+  }
+  .meta-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--blue-fr);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: #001a70; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #001a70 0%, #002395 40%, #0A7A8F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    text-align: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .ekemi-circle {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .ekemi-circle::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,0.15);
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .ekemi-inner {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .ekemi-inner span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.2em;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.3rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 1rem;
+    text-align: left;
+    transition: background 0.2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.14); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-desc {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,1) 40px, rgba(255,255,255,1) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,1) 40px, rgba(255,255,255,1) 41px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DIVIDER ── */
+  .flag-bar {
+    display: flex;
+    height: 5px;
+  }
+  .flag-bar div { flex: 1; }
+  .flag-bar .b { background: var(--blue-fr); }
+  .flag-bar .w { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .flag-bar .r { background: var(--red-fr); }
+  .flag-bar .red2 { background: #C1272D; }
+  .flag-bar .white2 { background: #fff; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 5rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--teal);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-right p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-light);
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .about-right p strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .collab-timeline {
+    margin-top: 2rem;
+    border-left: 2px solid var(--border);
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.9rem;
+    top: 0.35rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--blue-fr);
+    border: 2px solid var(--cream);
+  }
+
+  .t-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .t-text {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    line-height: 1.5;
+  }
+
+  /* ── OBJECTIVES ── */
+  .objectives {
+    background: var(--white);
+  }
+
+  .obj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 3rem;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+  }
+
+  .obj-card {
+    background: var(--white);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .obj-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--blue-fr);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .obj-card:hover { background: #f7f5f0; }
+  .obj-card:hover::after { transform: scaleX(1); }
+
+  .obj-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+  }
+
+  .obj-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .obj-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .obj-desc {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* Criteria as extra row */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    margin-top: 1.5px;
+    background: var(--border);
+  }
+
+  .crit-card {
+    background: #f0f4ff;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .crit-card:hover { background: #e0eaff; }
+  .crit-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .crit-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--blue-fr);
+    margin-bottom: 0.4rem;
+  }
+  .crit-desc {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    line-height: 1.5;
+  }
+
+  /* ── SYSTEMS ── */
+  .systems {
+    background: var(--ink);
+    color: var(--white);
+    padding: 6rem 5rem;
+  }
+
+  .systems .section-label { color: var(--gold); }
+  .systems .section-label::before { background: var(--gold); }
+  .systems .section-title { color: var(--white); }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .sys-card {
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .sys-card:hover { border-color: rgba(255,255,255,0.35); }
+
+  .sys-card::before {
+    content: attr(data-name);
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    opacity: 0.06;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .sys-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .tag-teal { background: rgba(10,122,143,0.3); color: #7DDAEC; border: 1px solid rgba(10,122,143,0.5); }
+  .tag-gold { background: rgba(201,168,76,0.2); color: #DEB94E; border: 1px solid rgba(201,168,76,0.4); }
+
+  .sys-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .sys-full {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.2rem;
+  }
+
+  .sys-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .sys-metrics {
+    display: flex;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .metric { display: flex; flex-direction: column; gap: 0.2rem; }
+  .metric-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 500;
+  }
+  .metric-label {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sys-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    margin-top: 1rem;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .sys-link:hover { color: #fff; }
+
+  /* ── PUBLICATIONS ── */
+  .publications {
+    background: var(--white);
+  }
+
+  .pub-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1.5px solid var(--border);
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.6rem 2rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .pub-item:last-child { border-bottom: none; }
+  .pub-item:hover { background: #f7f5f0; }
+
+  .pub-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    width: 2rem;
+    text-align: right;
+  }
+
+  .pub-body {}
+  .pub-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+  }
+  .pub-authors {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    opacity: 0.7;
+  }
+
+  .pub-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .q1 { background: #fff0e0; color: #c27a00; border: 1px solid #f0c060; }
+  .q2 { background: #e8f4ff; color: #0055aa; border: 1px solid #aaccff; }
+  .conf { background: #f0fff0; color: #007a44; border: 1px solid #88ddaa; }
+  .under { background: #f5f5f5; color: #555; border: 1px solid #ccc; font-style: italic; }
+
+  /* ── TEAM ── */
+  .team {
+    background: var(--ink);
+    padding: 6rem 5rem;
+  }
+  .team .section-label { color: var(--gold); }
+  .team .section-label::before { background: var(--gold); }
+  .team .section-title { color: #fff; }
+
+  /* Country summary bar */
+  .inst-bar {
+    display: flex;
+    gap: 1px;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .inst-seg {
+    padding: 0.9rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    cursor: default;
+    transition: background 0.2s;
+    flex: 1;
+  }
+  .inst-seg:hover { background: rgba(255,255,255,0.05); }
+  .inst-seg-flag {
+    display: flex; gap: 2px; margin-bottom: 0.2rem;
+  }
+  .isf { width: 3px; height: 12px; border-radius: 1px; }
+  .inst-seg-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.3;
+  }
+  .inst-seg-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .inst-seg-count span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.3);
+    margin-left: 0.3rem;
+  }
+  .inst-seg.pi-seg { background: rgba(10,122,143,0.12); border-top: 2px solid var(--teal); }
+  .inst-seg.fr-seg { border-top: 2px solid var(--blue-fr); }
+  .inst-seg.id-seg { border-top: 2px solid #C1272D; }
+  .inst-seg.ico-seg { border-top: 2px solid var(--gold); }
+
+  /* Members grid */
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .mcard {
+    background: #0f1720;
+    padding: 1.6rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .mcard:hover {
+    background: #172030;
+    transform: translateY(-2px);
+    z-index: 2;
+  }
+  .mcard.pi-card {
+    background: rgba(10,122,143,0.15);
+    border-top: 2px solid var(--teal);
+  }
+  .mcard.pi-card:hover { background: rgba(10,122,143,0.22); }
+
+  /* Avatar */
+  .mcard-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .mcard-avatar::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0.25;
+  }
+  .av-c-blue  { background: linear-gradient(135deg, #002395, #0036d6); }
+  .av-c-teal  { background: linear-gradient(135deg, #0A7A8F, #0db8d8); }
+  .av-c-gold  { background: linear-gradient(135deg, #8a5c00, #C9A84C); }
+  .av-c-red   { background: linear-gradient(135deg, #8a0010, #ED2939); }
+  .av-c-slate { background: linear-gradient(135deg, #2a3a4a, #4a6070); }
+
+  .mcard-pi-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--teal);
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2rem;
+  }
+
+  .mcard-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+
+  .mcard-cred {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .mcard-role {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.4;
+    margin-bottom: 0.7rem;
+  }
+
+  .mcard-inst {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+  .mcard-inst-flag {
+    display: flex; gap: 1.5px;
+  }
+  .mif { width: 2.5px; height: 10px; border-radius: 0.5px; }
+  .mcard-inst-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.28);
+    line-height: 1.3;
+  }
+
+  /* ── IMPACT BANNER ── */
+  .impact {
+    background: var(--blue-fr);
+    color: #fff;
+    padding: 5rem;
+    text-align: center;
+  }
+
+  .impact-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.95;
+  }
+  .impact-attr {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0a;
+    color: rgba(255,255,255,0.4);
+    padding: 3rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ── SCREENSHOT GALLERY ── */
+  .screenshots {
+    background: #0e1825;
+    padding: 6rem 5rem;
+  }
+  .screenshots .section-label { color: var(--gold); }
+  .screenshots .section-label::before { background: var(--gold); }
+  .screenshots .section-title { color: #fff; margin-bottom: 3rem; }
+
+  .platform-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    width: fit-content;
+  }
+  .ptab {
+    padding: 0.65rem 1.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.4);
+    transition: all 0.25s;
+  }
+  .ptab.active { background: var(--teal); color: #fff; }
+  .ptab:hover:not(.active) { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); }
+
+  .slider-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+  .slider-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .slide {
+    min-width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* Browser mockup frame */
+  .browser-frame {
+    background: #1a1f2e;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .browser-bar {
+    background: #252b3b;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .browser-url {
+    flex: 1;
+    background: #1a1f2e;
+    border-radius: 4px;
+    padding: 0.25rem 0.7rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    margin-left: 0.5rem;
+  }
+  .browser-content {
+    width: 100%;
+    display: block;
+    line-height: 0;
+  }
+  .browser-content svg { width: 100%; display: block; }
+
+  .slide-info {
+    padding-top: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .slide-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .slide-desc {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .slide-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .feat::before {
+    content: '→';
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+  .feat.gold::before { color: var(--gold); }
+
+  /* Slider controls */
+  .slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .sl-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .sl-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .sl-dots {
+    display: flex; gap: 0.5rem;
+  }
+  .sl-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .sl-dot.active { background: var(--teal); transform: scale(1.3); }
+  .sl-dot.gold-dot.active { background: var(--gold); }
+  .sl-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    margin-left: auto;
+  }
+
+  /* Upload hint */
+  .upload-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 0.8rem 1.2rem;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 320px; }
+    .hero-left { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+    .obj-grid { grid-template-columns: 1fr; }
+    .criteria-grid { grid-template-columns: 1fr 1fr; }
+    .systems-grid { grid-template-columns: 1fr; }
+    .screenshots { padding: 4rem 1.5rem; }
+    .slide { grid-template-columns: 1fr; }
+    .platform-tabs { width: 100%; }
+    .ptab { flex: 1; text-align: center; }
+    .team-grid { grid-template-columns: 1fr; }
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+    .inst-bar { flex-direction: column; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; }
+    .systems { padding: 4rem 1.5rem; }
+    .impact { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-flag">
+    <div class="flag-stripe b"></div>
+    <div class="flag-stripe w"></div>
+    <div class="flag-stripe r"></div>
+    <div class="nav-brand">EKEMI &nbsp;·&nbsp; Innovation Challenge 2026</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#systems">Systems</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">France Alumni Indonesia Innovation Challenge 2026</div>
+    <h1>
+      Enhancing Knowledge<br>in <em>Endoscopic</em><br>Medical Imaging
+    </h1>
+    <p class="hero-sub">
+      A joint France–Indonesia research initiative bringing AI-powered diagnostic tools and collaborative learning platforms to the forefront of endoscopic medicine.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Theme</span>
+        <span class="meta-val">Bridging Ideas, Creating Impact</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-val">2024 – 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Format</span>
+        <span class="meta-val">Research-Based Innovation</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#systems" class="btn-primary">Explore the Project</a>
+      <a href="#publications" class="btn-outline">View Research</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-lines"></div>
+    <div class="hero-visual">
+      <div class="ekemi-circle">
+        <div class="ekemi-inner">
+          EKEMI
+          <span>PHC Nusantara 2024–2026</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">8+</div>
+          <div class="stat-desc">Published &amp; Accepted Papers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">95.9%</div>
+          <div class="stat-desc">AUPRC — Tumor Detection Model</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4 yr</div>
+          <div class="stat-desc">Franco-Indonesian Collaboration</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-desc">AI Platforms Deployed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flag-bar">
+  <div class="b"></div><div class="w"></div><div class="r"></div>
+  <div class="red2"></div><div class="white2"></div><div class="red2"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">A collaboration born from shared ambition</h2>
+
+    <div class="collab-timeline" style="margin-top:2rem;">
+      <div class="timeline-item">
+        <div class="t-year">June 2022</div>
+        <div class="t-text">12th Joint Working Group on Higher Education between France–Indonesia, Valenciennes. ITS and IMT Atlantique sign a Letter of Intent.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-year">Sept–Dec 2022</div>
+        <div class="t-text">SSHN Research Mobility in Nantes — initial laparoscopic video dataset acquired, access to KIMI platform established.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-year">Apr–Jul 2023</div>
+        <div class="t-text">Erasmus+ International Credit Mobility — surgeon-centered system design and first conference paper (ICTS 2023).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-year">2024–2026</div>
+        <div class="t-text">PHC Nusantara joint research grant: EKEMI officially funded. Deep learning models deployed, multiple Q1/Q2 publications produced.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right" style="padding-top:4rem;">
+    <p>
+      Medical imaging has revolutionised diagnosis and treatment across gastroenterology, oncology, and beyond. <strong>Endoscopy</strong> — a minimally invasive, widely adopted technique — sits at the heart of modern digestive medicine. Yet its growing complexity creates a widening expertise gap among practitioners.
+    </p>
+    <p>
+      Newer imaging modalities such as <strong>Narrow Band Imaging</strong>, Linked Colour Imaging, and Endoscopic Ultrasound demand longer, more intensive training. Junior doctors and medical students often lack access to senior mentorship, and knowledge transfer remains constrained by time, geography, and resources.
+    </p>
+    <p>
+      EKEMI addresses this challenge through two complementary systems grounded in <strong>human factors engineering</strong>: an AI-powered diagnostic assistant (KICO) and a real-time collaborative learning platform (KIMI), developed jointly by Institut Teknologi Sepuluh Nopember (ITS), Indonesia, and IMT Atlantique, France.
+    </p>
+  </div>
+</section>
+
+<!-- OBJECTIVES + CRITERIA -->
+<section class="objectives" id="objectives">
+  <div class="section-label">Objectives &amp; Evaluation</div>
+  <h2 class="section-title">What this project stands for</h2>
+
+  <div class="obj-grid">
+    <div class="obj-card">
+      <div class="obj-num">01</div>
+      <div class="obj-icon">🤝</div>
+      <div class="obj-title">Encourage Franco-Indonesian Innovation</div>
+      <p class="obj-desc">Built on four years of sustained exchange — research mobility, guest lectures, Erasmus+ internships, and bilateral MoUs — EKEMI exemplifies the depth of what collaboration between France and Indonesia can produce.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">02</div>
+      <div class="obj-icon">🔬</div>
+      <div class="obj-title">Showcase Ideas, Projects &amp; Research</div>
+      <p class="obj-desc">Eight publications (including Q1 IEEE Access and British Journal of Surgery submissions), two live deployments, and a growing community of medical practitioners and students define this project's research output.</p>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">03</div>
+      <div class="obj-icon">🌍</div>
+      <div class="obj-title">Deliver Practical Solutions</div>
+      <p class="obj-desc">KICO is deployed at Institut Cancérologie de l'Ouest, France, aiding real oncological surgeries. KIMI is adopted by ITS's medical faculty as a replacement for traditional textbook exercises — reducing costs and bridging geography.</p>
+    </div>
+  </div>
+
+  <!-- Evaluation criteria row -->
+  <div class="criteria-grid">
+    <div class="crit-card">
+      <div class="crit-icon">💡</div>
+      <div class="crit-title">Innovation &amp; Originality</div>
+      <p class="crit-desc">Deep learning for peritoneal carcinomatosis in laparoscopic video is a novel frontier — combining YOLO, depth estimation, and frame stitching.</p>
+    </div>
+    <div class="crit-card">
+      <div class="crit-icon">🇫🇷🇮🇩</div>
+      <div class="crit-title">Franco-Indonesian Link</div>
+      <p class="crit-desc">Every dimension — funding, data, platforms, publication, and mobility — is shared between ITS and IMT Atlantique over four continuous years.</p>
+    </div>
+    <div class="crit-card">
+      <div class="crit-icon">⚕️</div>
+      <div class="crit-title">Impact &amp; Practical Value</div>
+      <p class="crit-desc">Addresses a genuine clinical gap: cancer diagnosis support in low-resource settings and closing the expertise gap in endoscopy training.</p>
+    </div>
+    <div class="crit-card">
+      <div class="crit-icon">🚀</div>
+      <div class="crit-title">Feasibility</div>
+      <p class="crit-desc">Both KICO and KIMI are live, user-tested, and iteratively improved through direct feedback from ICO surgeons and ITS medical students.</p>
+    </div>
+    <div class="crit-card">
+      <div class="crit-icon">📊</div>
+      <div class="crit-title">Quality of Presentation</div>
+      <p class="crit-desc">Research published in IEEE Access (Q1), IJIES (Q2), and under review in British Journal of Surgery (Q1), demonstrating international academic recognition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section class="systems" id="systems">
+  <div class="section-label">Platforms</div>
+  <h2 class="section-title" style="color:#fff;">Two systems. One mission.</h2>
+
+  <div class="systems-grid">
+    <!-- KICO -->
+    <div class="sys-card" data-name="KICO">
+      <div class="sys-tag tag-teal">Automation · Diagnosis</div>
+      <div class="sys-name">KICO</div>
+      <div class="sys-full">Knowledge for ICO — AI Diagnosis Assistant</div>
+      <p class="sys-desc">
+        A surgeon-centred collaborative tool deployed at Institut Cancérologie de l'Ouest, Nantes. KICO processes laparoscopic endoscopic videos through frame-stitching, applies YOLOv11S object detection to locate peritoneal carcinomatosis tumours, and uses Depth Anything V2 to estimate tumour sizes — generating an automated Peritoneal Cancer Index (PCI) score to assist oncological decision-making.
+      </p>
+      <div class="sys-metrics">
+        <div class="metric"><span class="metric-val">0.959</span><span class="metric-label">AUPRC</span></div>
+        <div class="metric"><span class="metric-val">84.3%</span><span class="metric-label">Largest tumour accuracy</span></div>
+        <div class="metric"><span class="metric-val">ICO</span><span class="metric-label">Deployed at</span></div>
+      </div>
+      <a href="http://kico.lab-alpro.com" class="sys-link" target="_blank">↗ kico.lab-alpro.com</a>
+    </div>
+
+    <!-- KIMI -->
+    <div class="sys-card" data-name="KIMI">
+      <div class="sys-tag tag-gold">Training · Collaboration</div>
+      <div class="sys-name">KIMI</div>
+      <div class="sys-full">Knowledge In Medical Imaging — Learning Platform</div>
+      <p class="sys-desc">
+        A real-time collaborative discussion forum enabling medical practitioners and students to share and interpret endoscopic images together. Used by doctors in France and adopted as a course platform at ITS Medical Faculty, replacing traditional textbook exercises. Deep learning-powered recommendation systems surface similar past cases, reducing redundancy and improving learning efficiency.
+      </p>
+      <div class="sys-metrics">
+        <div class="metric"><span class="metric-val">🇫🇷 🇮🇩</span><span class="metric-label">Two countries</span></div>
+        <div class="metric"><span class="metric-val">NLP+CV</span><span class="metric-label">Recommendation AI</span></div>
+        <div class="metric"><span class="metric-val">ITS</span><span class="metric-label">Medical faculty adoption</span></div>
+      </div>
+      <a href="http://kimi.lab-alpro.com" class="sys-link" target="_blank">↗ kimi.lab-alpro.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section class="screenshots" id="screenshots">
+  <div class="section-label">Platform Walkthrough</div>
+  <h2 class="section-title">See the systems in action</h2>
+
+  <!-- Platform tabs -->
+  <div class="platform-tabs">
+    <button class="ptab active" onclick="switchPlatform('kico')">KICO — Diagnosis</button>
+    <button class="ptab" onclick="switchPlatform('kimi')">KIMI — Training</button>
+  </div>
+
+  <!-- KICO SLIDER -->
+  <div id="slider-kico" class="slider-section">
+    <div class="slider-wrap">
+      <div class="slider-track" id="track-kico">
+
+        <!-- Slide 1: Login / Dashboard -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kico.lab-alpro.com — Dashboard</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#1a2235"/>
+                <!-- Sidebar -->
+                <rect x="0" y="0" width="180" height="400" fill="#111827"/>
+                <rect x="16" y="24" width="80" height="18" rx="3" fill="#0A7A8F" opacity="0.9"/>
+                <text x="24" y="37" font-family="monospace" font-size="9" fill="#fff" font-weight="bold">KICO</text>
+                <rect x="16" y="60" width="148" height="32" rx="4" fill="#0A7A8F" opacity="0.25"/>
+                <rect x="28" y="72" width="8" height="8" rx="1" fill="#0A7A8F"/>
+                <rect x="44" y="73" width="60" height="6" rx="2" fill="rgba(255,255,255,0.6)"/>
+                <rect x="16" y="100" width="148" height="28" rx="4" fill="transparent"/>
+                <rect x="28" y="111" width="8" height="8" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="44" y="112" width="50" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="16" y="134" width="148" height="28" rx="4" fill="transparent"/>
+                <rect x="28" y="145" width="8" height="8" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="44" y="146" width="70" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="16" y="168" width="148" height="28" rx="4" fill="transparent"/>
+                <rect x="28" y="179" width="8" height="8" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="44" y="180" width="55" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
+                <!-- Avatar at bottom -->
+                <circle cx="34" cy="374" r="12" fill="#0A7A8F" opacity="0.6"/>
+                <rect x="54" y="368" width="60" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="54" y="378" width="40" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+
+                <!-- Main content -->
+                <!-- Header -->
+                <rect x="196" y="16" width="200" height="14" rx="3" fill="rgba(255,255,255,0.12)"/>
+                <text x="200" y="27" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.5)">Page d'accueil — Patient List</text>
+                <rect x="580" y="12" width="84" height="26" rx="4" fill="#0A7A8F"/>
+                <text x="594" y="29" font-family="sans-serif" font-size="9" fill="#fff">+ Add Patient</text>
+                <!-- Stat cards -->
+                <rect x="196" y="48" width="112" height="60" rx="6" fill="#253047" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <text x="210" y="68" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">Total Patients</text>
+                <text x="210" y="92" font-family="monospace" font-size="22" fill="#fff" font-weight="bold">0/13</text>
+                <rect x="320" y="48" width="112" height="60" rx="6" fill="#253047" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <text x="334" y="68" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">Images Analysed</text>
+                <text x="334" y="92" font-family="monospace" font-size="22" fill="#0A7A8F" font-weight="bold">0</text>
+                <rect x="444" y="48" width="112" height="60" rx="6" fill="#253047" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <text x="458" y="68" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">Score PCI Total</text>
+                <text x="458" y="92" font-family="monospace" font-size="22" fill="#C9A84C" font-weight="bold">0</text>
+                <!-- Search bar -->
+                <rect x="196" y="124" width="260" height="28" rx="4" fill="#253047" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <text x="210" y="141" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Search patient...</text>
+                <!-- Patient rows -->
+                <rect x="196" y="164" width="468" height="36" rx="4" fill="#253047" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <circle cx="216" cy="182" r="10" fill="#0A7A8F" opacity="0.5"/>
+                <rect x="234" y="175" width="80" height="7" rx="2" fill="rgba(255,255,255,0.5)"/>
+                <rect x="234" y="186" width="50" height="5" rx="2" fill="rgba(255,255,255,0.2)"/>
+                <rect x="400" y="177" width="40" height="10" rx="10" fill="#0A7A8F" opacity="0.3"/>
+                <text x="406" y="186" font-family="sans-serif" font-size="7" fill="#7DDAEC">Active</text>
+                <rect x="196" y="206" width="468" height="36" rx="4" fill="#1e293b" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                <circle cx="216" cy="224" r="10" fill="#C9A84C" opacity="0.4"/>
+                <rect x="234" y="217" width="70" height="7" rx="2" fill="rgba(255,255,255,0.4)"/>
+                <rect x="234" y="228" width="45" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+                <rect x="196" y="248" width="468" height="36" rx="4" fill="#253047" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <circle cx="216" cy="266" r="10" fill="#ED2939" opacity="0.3"/>
+                <rect x="234" y="259" width="90" height="7" rx="2" fill="rgba(255,255,255,0.5)"/>
+                <rect x="234" y="270" width="55" height="5" rx="2" fill="rgba(255,255,255,0.2)"/>
+                <rect x="196" y="290" width="468" height="36" rx="4" fill="#1e293b" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                <circle cx="216" cy="308" r="10" fill="#0A7A8F" opacity="0.3"/>
+                <rect x="234" y="301" width="65" height="7" rx="2" fill="rgba(255,255,255,0.4)"/>
+                <rect x="234" y="312" width="50" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+                <!-- watermark -->
+                <text x="340" y="390" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.08)" text-anchor="middle">Replace with actual KICO screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KICO — Screen 01 / 04</div>
+            <div class="slide-title">Patient Dashboard</div>
+            <p class="slide-desc">The main interface where oncology surgeons manage patient records. Each patient entry tracks examination sessions, uploaded laparoscopic videos, and computed PCI scores over time.</p>
+            <div class="slide-features">
+              <div class="feat">Patient list with session history</div>
+              <div class="feat">Real-time PCI score summary</div>
+              <div class="feat">Quick add / search patients</div>
+              <div class="feat">Deployed locally at ICO for data privacy compliance</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Add Patient modal -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kico.lab-alpro.com — New Examination</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#1a2235"/>
+                <rect x="0" y="0" width="180" height="400" fill="#111827"/>
+                <rect x="16" y="24" width="80" height="18" rx="3" fill="#0A7A8F" opacity="0.9"/>
+                <text x="24" y="37" font-family="monospace" font-size="9" fill="#fff" font-weight="bold">KICO</text>
+                <!-- Dimmed background -->
+                <rect x="180" y="0" width="500" height="400" fill="rgba(0,0,0,0.55)"/>
+                <!-- Modal -->
+                <rect x="240" y="60" width="360" height="280" rx="8" fill="#1e293b" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <text x="268" y="90" font-family="sans-serif" font-size="13" fill="#fff" font-weight="bold">Ajouter un patient</text>
+                <line x1="240" y1="104" x2="600" y2="104" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <!-- Form fields -->
+                <text x="268" y="128" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">IPP du patient *</text>
+                <rect x="268" y="134" width="300" height="26" rx="4" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <text x="280" y="151" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Patient ID...</text>
+                <text x="268" y="178" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">Type principal *</text>
+                <rect x="268" y="184" width="300" height="26" rx="4" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <text x="280" y="201" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Select type...</text>
+                <text x="556" y="201" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">▾</text>
+                <text x="268" y="228" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">Sous type *</text>
+                <rect x="268" y="234" width="300" height="26" rx="4" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <text x="280" y="251" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Select sub-type...</text>
+                <text x="556" y="251" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">▾</text>
+                <!-- Buttons -->
+                <rect x="268" y="290" width="80" height="28" rx="4" fill="transparent" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                <text x="296" y="308" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Annuler</text>
+                <rect x="360" y="290" width="80" height="28" rx="4" fill="#0A7A8F"/>
+                <text x="400" y="308" font-family="sans-serif" font-size="9" fill="#fff" text-anchor="middle">Suivant →</text>
+                <text x="420" y="390" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.06)" text-anchor="middle">Replace with actual KICO screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KICO — Screen 02 / 04</div>
+            <div class="slide-title">Patient Registration</div>
+            <p class="slide-desc">Surgeons register a new patient examination with tumour type classification. The structured intake form ensures consistent data entry across all examination sessions at ICO.</p>
+            <div class="slide-features">
+              <div class="feat">Tumour type and sub-type classification</div>
+              <div class="feat">Linked to patient IPP identifier</div>
+              <div class="feat">Iteratively designed through surgeon feedback</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Video upload -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kico.lab-alpro.com — Upload Video</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#1a2235"/>
+                <rect x="0" y="0" width="180" height="400" fill="#111827"/>
+                <rect x="16" y="24" width="80" height="18" rx="3" fill="#0A7A8F" opacity="0.9"/>
+                <text x="24" y="37" font-family="monospace" font-size="9" fill="#fff" font-weight="bold">KICO</text>
+                <!-- Main area -->
+                <rect x="196" y="16" width="320" height="14" rx="3" fill="rgba(255,255,255,0.06)"/>
+                <text x="200" y="27" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.35)">Examination — Video Upload</text>
+                <!-- Upload modal overlay -->
+                <rect x="200" y="50" width="460" height="200" rx="8" fill="#253047" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <text x="430" y="82" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="bold">Ajouter une vidéo</text>
+                <!-- Upload zone -->
+                <rect x="224" y="96" width="412" height="100" rx="6" fill="rgba(10,122,143,0.06)" stroke="#0A7A8F" stroke-width="1" stroke-dasharray="5,4"/>
+                <text x="430" y="138" font-family="sans-serif" font-size="24" fill="#0A7A8F" text-anchor="middle">↑</text>
+                <text x="430" y="158" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.35)" text-anchor="middle">Drop .mp4 / .avi laparoscopic video here</text>
+                <text x="430" y="172" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">or click to browse files</text>
+                <!-- Buttons -->
+                <rect x="348" y="208" width="80" height="26" rx="4" fill="transparent" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                <text x="388" y="225" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)" text-anchor="middle">Annuler</text>
+                <rect x="440" y="208" width="80" height="26" rx="4" fill="#0A7A8F"/>
+                <text x="480" y="225" font-family="sans-serif" font-size="9" fill="#fff" text-anchor="middle">Sauver</text>
+                <!-- PCI Grid below -->
+                <text x="200" y="278" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">PCI Region Grid</text>
+                <g transform="translate(200,288)" opacity="0.6">
+                  <g>
+                    <rect x="0" y="0" width="38" height="28" rx="2" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                    <text x="19" y="17" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.5)">0</text>
+                    <rect x="42" y="0" width="38" height="28" rx="2" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                    <text x="61" y="17" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.5)">1</text>
+                    <rect x="84" y="0" width="38" height="28" rx="2" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                    <text x="103" y="17" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.5)">2</text>
+                    <rect x="126" y="0" width="38" height="28" rx="2" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                    <text x="145" y="17" text-anchor="middle" font-family="monospace" font-size="8" fill="#0A7A8F">3</text>
+                    <rect x="168" y="0" width="38" height="28" rx="2" fill="#0A7A8F" opacity="0.3" stroke="#0A7A8F" stroke-width="0.5"/>
+                    <text x="187" y="17" text-anchor="middle" font-family="monospace" font-size="8" fill="#7DDAEC">2</text>
+                  </g>
+                </g>
+                <text x="420" y="390" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.06)" text-anchor="middle">Replace with actual KICO screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KICO — Screen 03 / 04</div>
+            <div class="slide-title">Video Upload &amp; PCI Grid</div>
+            <p class="slide-desc">Surgeons upload laparoscopic endoscopic videos which KICO processes through frame-stitching and YOLO detection. The PCI region grid provides visual feedback on tumour distribution across anatomical zones.</p>
+            <div class="slide-features">
+              <div class="feat">Drag-and-drop video upload (.mp4 / .avi)</div>
+              <div class="feat">13-region PCI grid mapped to peritoneal anatomy</div>
+              <div class="feat">Automated frame stitching into panoramic view</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Annotation view -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kico.lab-alpro.com — Annotation &amp; AI Detection</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#0d1220"/>
+                <rect x="0" y="0" width="180" height="400" fill="#0a0f1a"/>
+                <rect x="16" y="24" width="80" height="18" rx="3" fill="#0A7A8F" opacity="0.9"/>
+                <text x="24" y="37" font-family="monospace" font-size="9" fill="#fff" font-weight="bold">KICO</text>
+                <!-- Toolbar -->
+                <rect x="180" y="0" width="500" height="38" fill="#111827" stroke-width="0"/>
+                <text x="196" y="14" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.35)">Accueil &gt; Détails examen &gt; Annotation</text>
+                <!-- Tool buttons -->
+                <rect x="196" y="18" width="22" height="16" rx="3" fill="#253047"/>
+                <text x="207" y="30" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">⊕</text>
+                <rect x="222" y="18" width="22" height="16" rx="3" fill="#253047"/>
+                <rect x="248" y="18" width="22" height="16" rx="3" fill="#253047"/>
+                <rect x="274" y="18" width="22" height="16" rx="3" fill="#253047"/>
+                <rect x="310" y="18" width="60" height="16" rx="3" fill="#253047"/>
+                <text x="340" y="30" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.35)" text-anchor="middle">□ Contour</text>
+                <rect x="378" y="18" width="70" height="16" rx="3" fill="#253047"/>
+                <text x="413" y="30" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.35)" text-anchor="middle">🖼 Image trim.</text>
+                <!-- Main image area: simulate a laparoscopic green-tinted body cavity -->
+                <rect x="180" y="38" width="360" height="280" fill="#0d1a10"/>
+                <!-- Simulated endoscopic tissue texture -->
+                <ellipse cx="360" cy="180" rx="160" ry="125" fill="#1a3520" opacity="0.8"/>
+                <ellipse cx="320" cy="160" rx="100" ry="80" fill="#1e4025" opacity="0.7"/>
+                <ellipse cx="390" cy="200" rx="90" ry="70" fill="#153018" opacity="0.6"/>
+                <!-- Vessel-like texture lines -->
+                <path d="M250 130 Q300 160 350 140 Q400 120 430 150" stroke="#2a5030" stroke-width="2" fill="none" opacity="0.5"/>
+                <path d="M270 200 Q310 180 360 200 Q400 220 440 195" stroke="#2a5030" stroke-width="1.5" fill="none" opacity="0.4"/>
+                <!-- AI detection bounding boxes -->
+                <rect x="290" y="130" width="80" height="65" rx="2" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.85"/>
+                <rect x="290" y="118" width="68" height="14" rx="2" fill="#00ff88" opacity="0.85"/>
+                <text x="295" y="129" font-family="monospace" font-size="8" fill="#000" font-weight="bold">PC 0.94</text>
+                <rect x="370" y="170" width="60" height="50" rx="2" fill="none" stroke="#ff9900" stroke-width="1.5" opacity="0.8"/>
+                <rect x="370" y="158" width="55" height="13" rx="2" fill="#ff9900" opacity="0.8"/>
+                <text x="375" y="169" font-family="monospace" font-size="7" fill="#000" font-weight="bold">PC 0.87</text>
+                <rect x="245" y="175" width="50" height="42" rx="2" fill="none" stroke="#00ccff" stroke-width="1" opacity="0.7"/>
+                <rect x="245" y="163" width="50" height="13" rx="2" fill="#00ccff" opacity="0.7"/>
+                <text x="250" y="174" font-family="monospace" font-size="7" fill="#000">PC 0.76</text>
+                <!-- Green mask overlay on largest tumour -->
+                <ellipse cx="330" cy="163" rx="35" ry="28" fill="#00ff88" opacity="0.18"/>
+                <!-- Image count indicator -->
+                <rect x="500" y="38" width="180" height="280" fill="#111827"/>
+                <text x="512" y="58" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">1 image sélectée (zone 1)</text>
+                <rect x="510" y="66" width="156" height="90" rx="4" fill="#1a2235" stroke="#0A7A8F" stroke-width="1.5"/>
+                <ellipse cx="588" cy="111" rx="60" ry="40" fill="#1a3520" opacity="0.7"/>
+                <rect x="510" y="164" width="156" height="80" rx="4" fill="#1a2235" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <ellipse cx="588" cy="204" rx="55" ry="36" fill="#153018" opacity="0.5"/>
+                <!-- PCI score panel -->
+                <rect x="180" y="318" width="500" height="82" fill="#111827" stroke-width="0"/>
+                <text x="196" y="338" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">AI Detection Results</text>
+                <rect x="196" y="346" width="70" height="44" rx="4" fill="#0A7A8F" opacity="0.2" stroke="#0A7A8F" stroke-width="0.5"/>
+                <text x="231" y="364" text-anchor="middle" font-family="monospace" font-size="11" fill="#7DDAEC" font-weight="bold">3</text>
+                <text x="231" y="380" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.35)">Tumors</text>
+                <rect x="276" y="346" width="70" height="44" rx="4" fill="#C9A84C" opacity="0.15" stroke="#C9A84C" stroke-width="0.5"/>
+                <text x="311" y="364" text-anchor="middle" font-family="monospace" font-size="11" fill="#DEB94E" font-weight="bold">PCI 8</text>
+                <text x="311" y="380" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.35)">Est. Score</text>
+                <rect x="356" y="346" width="70" height="44" rx="4" fill="#ED2939" opacity="0.1" stroke="#ED2939" stroke-width="0.5"/>
+                <text x="391" y="364" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff6675" font-weight="bold">14.2mm</text>
+                <text x="391" y="380" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.35)">Largest</text>
+                <text x="420" y="390" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.05)" text-anchor="middle">Replace with actual KICO screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KICO — Screen 04 / 04</div>
+            <div class="slide-title">AI Annotation &amp; Detection</div>
+            <p class="slide-desc">The core diagnostic view where YOLOv11S detects peritoneal carcinomatosis nodules in real time. Bounding boxes with confidence scores, semantic segmentation masks, and automated tumour size estimation give surgeons an AI co-pilot for PCI scoring.</p>
+            <div class="slide-features">
+              <div class="feat">YOLOv11S detection with confidence scores (0.959 AUPRC)</div>
+              <div class="feat">Depth Anything V2 for 3D tumour size estimation (84.3% accuracy)</div>
+              <div class="feat">Automated PCI score estimation per region</div>
+              <div class="feat">Manual annotation tools for surgeon override</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+      </div><!-- /slider-track -->
+    </div><!-- /slider-wrap -->
+
+    <div class="slider-controls">
+      <button class="sl-btn" onclick="slide('kico',-1)">←</button>
+      <div class="sl-dots" id="dots-kico">
+        <div class="sl-dot active" onclick="goTo('kico',0)"></div>
+        <div class="sl-dot" onclick="goTo('kico',1)"></div>
+        <div class="sl-dot" onclick="goTo('kico',2)"></div>
+        <div class="sl-dot" onclick="goTo('kico',3)"></div>
+      </div>
+      <button class="sl-btn" onclick="slide('kico',1)">→</button>
+      <span class="sl-label" id="label-kico">Patient Dashboard</span>
+    </div>
+  </div><!-- /slider-kico -->
+
+  <!-- KIMI SLIDER -->
+  <div id="slider-kimi" class="slider-section" style="display:none;">
+    <div class="slider-wrap">
+      <div class="slider-track" id="track-kimi">
+
+        <!-- Slide 1: KIMI main discussion list -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kimi.lab-alpro.com — Discussions</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#f8f7f4"/>
+                <!-- Top nav -->
+                <rect x="0" y="0" width="680" height="52" fill="#fff" />
+                <rect x="0" y="51" width="680" height="1" fill="#e5e5e5"/>
+                <rect x="20" y="14" width="50" height="24" rx="3" fill="#002395"/>
+                <text x="45" y="30" font-family="monospace" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">KIMI</text>
+                <rect x="90" y="16" width="200" height="20" rx="10" fill="#f0f0f0"/>
+                <text x="105" y="29" font-family="sans-serif" font-size="8" fill="#aaa">🔍 Search discussions...</text>
+                <rect x="580" y="14" width="80" height="24" rx="4" fill="#002395"/>
+                <text x="620" y="30" font-family="sans-serif" font-size="8" fill="#fff" text-anchor="middle">+ New Post</text>
+                <!-- Filter tabs -->
+                <rect x="0" y="52" width="680" height="36" fill="#fff"/>
+                <text x="20" y="74" font-family="sans-serif" font-size="9" fill="#002395" font-weight="bold">All Cases</text>
+                <rect x="18" y="80" width="56" height="2" rx="1" fill="#002395"/>
+                <text x="90" y="74" font-family="sans-serif" font-size="9" fill="#888">Gastro</text>
+                <text x="145" y="74" font-family="sans-serif" font-size="9" fill="#888">Colorectal</text>
+                <text x="215" y="74" font-family="sans-serif" font-size="9" fill="#888">Esophagus</text>
+                <text x="285" y="74" font-family="sans-serif" font-size="9" fill="#888">NBI Imaging</text>
+                <!-- Discussion cards -->
+                <rect x="16" y="96" width="648" height="74" rx="6" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>
+                <!-- Image thumb -->
+                <rect x="28" y="108" width="55" height="50" rx="4" fill="#1a3520"/>
+                <ellipse cx="55" cy="133" rx="20" ry="15" fill="#2a5030" opacity="0.8"/>
+                <text x="56" y="137" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,0.5)" text-anchor="middle">NBI</text>
+                <text x="96" y="116" font-family="sans-serif" font-size="10" fill="#111" font-weight="bold">Classification of sessile polyp — NBI zone 1</text>
+                <text x="96" y="130" font-family="sans-serif" font-size="8" fill="#666">Quel est le diagnostic ? Type d'image: NBI · Région anatomique: Colon rectum</text>
+                <rect x="96" y="138" width="40" height="14" rx="3" fill="#e0f4f7"/>
+                <text x="116" y="148" font-family="sans-serif" font-size="7" fill="#0A7A8F" text-anchor="middle">NBI</text>
+                <rect x="142" y="138" width="55" height="14" rx="3" fill="#fff0e0"/>
+                <text x="170" y="148" font-family="sans-serif" font-size="7" fill="#c27a00" text-anchor="middle">Colorectal</text>
+                <text x="600" y="116" font-family="sans-serif" font-size="7" fill="#aaa">2 zones · 4 replies</text>
+                <text x="96" y="163" font-family="sans-serif" font-size="7" fill="#aaa">Dr. Pierre L. · 2 hours ago · 👍 8 · 💬 4</text>
+
+                <rect x="16" y="178" width="648" height="74" rx="6" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>
+                <rect x="28" y="190" width="55" height="50" rx="4" fill="#0a1a30"/>
+                <ellipse cx="55" cy="215" rx="22" ry="16" fill="#1a3050" opacity="0.7"/>
+                <text x="56" y="219" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,0.5)" text-anchor="middle">EUS</text>
+                <text x="96" y="198" font-family="sans-serif" font-size="10" fill="#111" font-weight="bold">EUS — Submucosal lesion, differential diagnosis</text>
+                <text x="96" y="212" font-family="sans-serif" font-size="8" fill="#666">Sizing estimation needed. GIST vs lipoma. Région: Estomac</text>
+                <rect x="96" y="220" width="40" height="14" rx="3" fill="#f5e8ff"/>
+                <text x="116" y="230" font-family="sans-serif" font-size="7" fill="#7700cc" text-anchor="middle">EUS</text>
+                <text x="600" y="198" font-family="sans-serif" font-size="7" fill="#aaa">1 zone · 2 replies</text>
+                <text x="96" y="245" font-family="sans-serif" font-size="7" fill="#aaa">Dr. Anjali M. · 5 hours ago · 👍 3 · 💬 2</text>
+
+                <rect x="16" y="260" width="648" height="74" rx="6" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>
+                <rect x="28" y="272" width="55" height="50" rx="4" fill="#2a1a0a"/>
+                <ellipse cx="55" cy="297" rx="18" ry="14" fill="#3a2a10" opacity="0.8"/>
+                <text x="56" y="301" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,0.4)" text-anchor="middle">LCI</text>
+                <text x="96" y="280" font-family="sans-serif" font-size="10" fill="#111" font-weight="bold">LCI imaging — Irregular mucosal pit pattern assessment</text>
+                <text x="96" y="294" font-family="sans-serif" font-size="8" fill="#666">Linked Colour Imaging case. Pattern IIIa vs IIIb classification.</text>
+                <rect x="96" y="302" width="40" height="14" rx="3" fill="#e8f5e0"/>
+                <text x="116" y="312" font-family="sans-serif" font-size="7" fill="#3a7a00" text-anchor="middle">LCI</text>
+                <text x="600" y="280" font-family="sans-serif" font-size="7" fill="#aaa">3 zones · 6 replies</text>
+                <text x="96" y="327" font-family="sans-serif" font-size="7" fill="#aaa">Dr. Budi R. · 1 day ago · 👍 12 · 💬 6</text>
+                <text x="340" y="393" font-family="sans-serif" font-size="8" fill="rgba(0,0,0,0.06)" text-anchor="middle">Replace with actual KIMI screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KIMI — Screen 01 / 03</div>
+            <div class="slide-title">Discussion Feed</div>
+            <p class="slide-desc">Medical practitioners and students browse ongoing cases across modalities — NBI, EUS, LCI — filtered by anatomical region or imaging type. Each post includes the endoscopic image, clinical question, and community responses.</p>
+            <div class="slide-features">
+              <div class="feat gold">Multi-modality: NBI, LCI, EUS, standard endoscopy</div>
+              <div class="feat gold">Used by doctors in France and medical students at ITS Indonesia</div>
+              <div class="feat gold">Voting system surfaces best interpretations</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KIMI screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Discussion / annotation detail -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kimi.lab-alpro.com — Case Discussion</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#f8f7f4"/>
+                <rect x="0" y="0" width="680" height="42" fill="#fff"/>
+                <rect x="0" y="41" width="680" height="1" fill="#e5e5e5"/>
+                <rect x="20" y="10" width="40" height="22" rx="3" fill="#002395"/>
+                <text x="40" y="25" font-family="monospace" font-size="9" fill="#fff" text-anchor="middle">KIMI</text>
+                <!-- Case meta -->
+                <text x="20" y="62" font-family="sans-serif" font-size="8" fill="#aaa">Quel est le diagnostic ?</text>
+                <text x="20" y="75" font-family="sans-serif" font-size="8" fill="#888">Type d'image: NBI &nbsp;·&nbsp; Région: Colon rectum &nbsp;·&nbsp; Sexe: Homme</text>
+                <!-- Countourage options -->
+                <rect x="20" y="84" width="24" height="24" rx="4" fill="#002395"/>
+                <text x="32" y="100" font-family="sans-serif" font-size="11" fill="#fff" text-anchor="middle">✎</text>
+                <rect x="48" y="84" width="24" height="24" rx="4" fill="#e8e8e8"/>
+                <text x="60" y="100" font-family="sans-serif" font-size="11" fill="#555" text-anchor="middle">○</text>
+                <rect x="76" y="84" width="24" height="24" rx="4" fill="#e8e8e8"/>
+                <text x="88" y="100" font-family="sans-serif" font-size="11" fill="#555" text-anchor="middle">⊗</text>
+                <!-- Main image with annotation circles -->
+                <rect x="20" y="114" width="380" height="240" rx="6" fill="#0d1a10"/>
+                <ellipse cx="210" cy="240" rx="165" ry="110" fill="#1a3520" opacity="0.7"/>
+                <ellipse cx="200" cy="230" rx="110" ry="80" fill="#204028" opacity="0.6"/>
+                <!-- Tissue texture lines -->
+                <path d="M80 200 Q130 220 180 200 Q230 180 280 210" stroke="#2a5030" stroke-width="1.5" fill="none" opacity="0.4"/>
+                <!-- Polyp structure -->
+                <ellipse cx="220" cy="228" rx="40" ry="32" fill="#3a6040" opacity="0.8"/>
+                <ellipse cx="228" cy="222" rx="22" ry="18" fill="#4a7050" opacity="0.9"/>
+                <!-- Annotation circle drawn by doctor -->
+                <ellipse cx="222" cy="227" rx="52" ry="42" fill="none" stroke="#ff6600" stroke-width="2" stroke-dasharray="6,3" opacity="0.9"/>
+                <text x="275" y="195" font-family="sans-serif" font-size="7" fill="#ff6600">Zone 1</text>
+                <ellipse cx="145" cy="270" rx="30" ry="24" fill="none" stroke="#00aaff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>
+                <text x="178" y="260" font-family="sans-serif" font-size="7" fill="#00aaff">Zone 2</text>
+                <!-- NOCO meter -->
+                <rect x="310" y="122" width="80" height="22" rx="3" fill="rgba(0,0,0,0.5)"/>
+                <text x="318" y="136" font-family="monospace" font-size="8" fill="#0A7A8F">NCC●●●</text>
+                <!-- Timestamp -->
+                <text x="28" y="348" font-family="monospace" font-size="7" fill="rgba(255,255,255,0.3)">00:04:13.150</text>
+                <!-- Comments panel -->
+                <rect x="410" y="114" width="252" height="240" rx="6" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>
+                <text x="424" y="134" font-family="sans-serif" font-size="9" fill="#111" font-weight="bold">Zone 1 — 2 réponses</text>
+                <rect x="410" y="140" width="252" height="1" fill="#eee"/>
+                <!-- Comment 1 -->
+                <circle cx="428" cy="158" r="9" fill="#002395" opacity="0.7"/>
+                <text x="428" y="162" font-family="sans-serif" font-size="7" fill="#fff" text-anchor="middle">P</text>
+                <text x="442" y="157" font-family="sans-serif" font-size="8" fill="#333" font-weight="bold">Pierre — la-clinique.fr</text>
+                <text x="442" y="168" font-family="sans-serif" font-size="7" fill="#888">Caractérisation d'image:</text>
+                <text x="442" y="178" font-family="sans-serif" font-size="7" fill="#555">Adénome tubulo-villeux</text>
+                <text x="442" y="192" font-family="sans-serif" font-size="7" fill="#888">Degré de confiance: ●●●○○</text>
+                <rect x="610" y="148" width="40" height="16" rx="3" fill="#e0f4f7"/>
+                <text x="630" y="159" font-family="sans-serif" font-size="7" fill="#0A7A8F" text-anchor="middle">✓ Best</text>
+                <!-- Comment 2 -->
+                <rect x="410" y="205" width="252" height="1" fill="#eee"/>
+                <circle cx="428" cy="221" r="9" fill="#0A7A8F" opacity="0.7"/>
+                <text x="428" y="225" font-family="sans-serif" font-size="7" fill="#fff" text-anchor="middle">A</text>
+                <text x="442" y="220" font-family="sans-serif" font-size="8" fill="#333" font-weight="bold">Anjali — ITS Faculty</text>
+                <text x="442" y="231" font-family="sans-serif" font-size="7" fill="#888">Caractérisation d'image:</text>
+                <text x="442" y="241" font-family="sans-serif" font-size="7" fill="#555">Polype hyperplasique, benin</text>
+                <text x="442" y="255" font-family="sans-serif" font-size="7" fill="#888">Degré de confiance: ●●●●○</text>
+                <!-- Zone 2 header -->
+                <text x="424" y="278" font-family="sans-serif" font-size="9" fill="#111" font-weight="bold">Zone 2 — 1 réponse</text>
+                <rect x="410" y="283" width="252" height="1" fill="#eee"/>
+                <circle cx="428" cy="299" r="9" fill="#C9A84C" opacity="0.7"/>
+                <text x="442" y="298" font-family="sans-serif" font-size="8" fill="#333" font-weight="bold">Budi — ITS Surabaya</text>
+                <text x="442" y="309" font-family="sans-serif" font-size="7" fill="#555">LCI pattern IIIb confirmed</text>
+                <text x="442" y="322" font-family="sans-serif" font-size="7" fill="#888">Degré de confiance: ●●●●●</text>
+                <text x="340" y="393" font-family="sans-serif" font-size="8" fill="rgba(0,0,0,0.05)" text-anchor="middle">Replace with actual KIMI screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KIMI — Screen 02 / 03</div>
+            <div class="slide-title">Annotated Case Discussion</div>
+            <p class="slide-desc">The heart of KIMI: doctors draw annotation circles on endoscopic images to highlight areas of interest, then peers respond with their diagnosis and confidence level. The highest-rated interpretation floats to the top.</p>
+            <div class="slide-features">
+              <div class="feat gold">Freehand zone annotation on endoscopic images</div>
+              <div class="feat gold">Confidence-rated peer responses</div>
+              <div class="feat gold">Cross-country discussion (France ↔ Indonesia)</div>
+              <div class="feat gold">Best answer flagged by community voting</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KIMI screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+        <!-- Slide 3: AI recommendation -->
+        <div class="slide">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              <div class="browser-url">kimi.lab-alpro.com — AI Similar Cases</div>
+            </div>
+            <div class="browser-content">
+              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="400" fill="#f8f7f4"/>
+                <rect x="0" y="0" width="680" height="42" fill="#fff"/>
+                <rect x="0" y="41" width="680" height="1" fill="#e5e5e5"/>
+                <rect x="20" y="10" width="40" height="22" rx="3" fill="#002395"/>
+                <text x="40" y="25" font-family="monospace" font-size="9" fill="#fff" text-anchor="middle">KIMI</text>
+                <!-- Recommendation header -->
+                <rect x="16" y="54" width="648" height="50" rx="6" fill="#e8f5ff" stroke="#aaccff" stroke-width="1"/>
+                <text x="34" y="75" font-family="sans-serif" font-size="11" fill="#002395" font-weight="bold">🤖 AI found 3 similar past cases</text>
+                <text x="34" y="90" font-family="sans-serif" font-size="8" fill="#555">Based on image similarity (ResNet features) and topic similarity (NLP). Review before posting a new question.</text>
+                <!-- Similar case cards -->
+                <rect x="16" y="114" width="204" height="200" rx="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+                <rect x="24" y="122" width="188" height="100" rx="4" fill="#0d1a10"/>
+                <ellipse cx="118" cy="172" rx="75" ry="45" fill="#1a3520" opacity="0.7"/>
+                <ellipse cx="100" cy="165" rx="40" ry="30" fill="#204028" opacity="0.9"/>
+                <rect x="24" y="122" width="50" height="16" rx="3" fill="#002395" opacity="0.9"/>
+                <text x="28" y="133" font-family="monospace" font-size="7" fill="#fff">93% match</text>
+                <text x="24" y="242" font-family="sans-serif" font-size="9" fill="#111" font-weight="bold">NBI polyp — IIb flat lesion</text>
+                <text x="24" y="256" font-family="sans-serif" font-size="7" fill="#888">4 responses · Resolved ✓</text>
+                <rect x="24" y="266" width="60" height="16" rx="3" fill="#e0f4f7"/>
+                <text x="54" y="277" font-family="sans-serif" font-size="7" fill="#0A7A8F" text-anchor="middle">View case →</text>
+                <text x="24" y="305" font-family="sans-serif" font-size="7" fill="#aaa">1 month ago</text>
+
+                <rect x="232" y="114" width="204" height="200" rx="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+                <rect x="240" y="122" width="188" height="100" rx="4" fill="#1a1030"/>
+                <ellipse cx="334" cy="172" rx="70" ry="42" fill="#251545" opacity="0.7"/>
+                <rect x="240" y="122" width="50" height="16" rx="3" fill="#002395" opacity="0.8"/>
+                <text x="244" y="133" font-family="monospace" font-size="7" fill="#fff">87% match</text>
+                <text x="240" y="242" font-family="sans-serif" font-size="9" fill="#111" font-weight="bold">LCI mucosal irregularity</text>
+                <text x="240" y="256" font-family="sans-serif" font-size="7" fill="#888">6 responses · Resolved ✓</text>
+                <rect x="240" y="266" width="60" height="16" rx="3" fill="#e0f4f7"/>
+                <text x="270" y="277" font-family="sans-serif" font-size="7" fill="#0A7A8F" text-anchor="middle">View case →</text>
+                <text x="240" y="305" font-family="sans-serif" font-size="7" fill="#aaa">3 months ago</text>
+
+                <rect x="448" y="114" width="204" height="200" rx="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+                <rect x="456" y="122" width="188" height="100" rx="4" fill="#0a1825"/>
+                <ellipse cx="550" cy="172" rx="68" ry="40" fill="#1a2a3a" opacity="0.7"/>
+                <rect x="456" y="122" width="50" height="16" rx="3" fill="#555" opacity="0.8"/>
+                <text x="460" y="133" font-family="monospace" font-size="7" fill="#fff">74% match</text>
+                <text x="456" y="242" font-family="sans-serif" font-size="9" fill="#111" font-weight="bold">EUS submucosal mass</text>
+                <text x="456" y="256" font-family="sans-serif" font-size="7" fill="#888">2 responses · Open</text>
+                <rect x="456" y="266" width="60" height="16" rx="3" fill="#e0f4f7"/>
+                <text x="486" y="277" font-family="sans-serif" font-size="7" fill="#0A7A8F" text-anchor="middle">View case →</text>
+                <text x="456" y="305" font-family="sans-serif" font-size="7" fill="#aaa">2 weeks ago</text>
+                <!-- bottom action -->
+                <rect x="16" y="326" width="310" height="36" rx="6" fill="#002395"/>
+                <text x="171" y="348" font-family="sans-serif" font-size="9" fill="#fff" text-anchor="middle">None match — Post new question</text>
+                <rect x="338" y="326" width="326" height="36" rx="6" fill="#e8e8e8"/>
+                <text x="501" y="348" font-family="sans-serif" font-size="9" fill="#333" text-anchor="middle">Go to best match ↗</text>
+                <text x="340" y="393" font-family="sans-serif" font-size="8" fill="rgba(0,0,0,0.05)" text-anchor="middle">Replace with actual KIMI screenshot</text>
+              </svg>
+            </div>
+          </div>
+          <div class="slide-info">
+            <div class="slide-num">KIMI — Screen 03 / 03</div>
+            <div class="slide-title">AI Recommendation Engine</div>
+            <p class="slide-desc">Before posting a new case, KIMI's deep learning recommendation system surfaces similar past discussions — matched by both image features (ResNet extraction) and text topic similarity (NLP). This reduces redundancy and accelerates knowledge transfer.</p>
+            <div class="slide-features">
+              <div class="feat gold">Image similarity via deep feature extraction</div>
+              <div class="feat gold">NLP-based topic matching across discussion threads</div>
+              <div class="feat gold">Confidence-scored matches with direct links</div>
+              <div class="feat gold">Deployed for ITS medical faculty coursework</div>
+            </div>
+            <div class="upload-hint">📷 &nbsp;Paste your actual KIMI screenshot here to replace this placeholder</div>
+          </div>
+        </div>
+
+      </div><!-- /slider-track -->
+    </div><!-- /slider-wrap -->
+
+    <div class="slider-controls">
+      <button class="sl-btn" onclick="slide('kimi',-1)">←</button>
+      <div class="sl-dots" id="dots-kimi">
+        <div class="sl-dot gold-dot active" onclick="goTo('kimi',0)"></div>
+        <div class="sl-dot gold-dot" onclick="goTo('kimi',1)"></div>
+        <div class="sl-dot gold-dot" onclick="goTo('kimi',2)"></div>
+      </div>
+      <button class="sl-btn" onclick="slide('kimi',1)">→</button>
+      <span class="sl-label" id="label-kimi">Discussion Feed</span>
+    </div>
+  </div><!-- /slider-kimi -->
+
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications" id="publications">
+  <div class="section-label">Research Output</div>
+  <h2 class="section-title">Publications &amp; Contributions</h2>
+
+  <div class="pub-list">
+    <div class="pub-item">
+      <div class="pub-rank">1</div>
+      <div class="pub-body">
+        <div class="pub-title">Deep Learning-Based Lesion Detection in Endoscopy: A Systematic Literature Review</div>
+        <div class="pub-authors">Rochmawati, Fatichah, Amaliah, Raharjo, Dumont, Thibaudeau, Dumas · IEEE Access, 2025</div>
+      </div>
+      <span class="pub-badge q1">Q1</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">2</div>
+      <div class="pub-body">
+        <div class="pub-title">Peritoneal Carcinomatosis Detection Based on Improved YOLOv8 With Attention Mechanism and Optimized Backbone Integration</div>
+        <div class="pub-authors">Rochmawati, Fatichah, Amaliah, Raharjo, Dumont, Thibaudeau, Dumas · IEEE Access, 2026</div>
+      </div>
+      <span class="pub-badge q1">Q1</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">3</div>
+      <div class="pub-body">
+        <div class="pub-title">Estimating Tumor Size on 2D Images of Non-Uniform Body Cavity with Object Detection and Depth Analysis</div>
+        <div class="pub-authors">Andyartha, Raharjo, Purwitasari, Dumont, Thibaudeau, Dumas · IJIES, 2025</div>
+      </div>
+      <span class="pub-badge q2">Q2</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">4</div>
+      <div class="pub-body">
+        <div class="pub-title">Retrieval System in Web-based Platform with Limited Resource Environment Using Compact Features of Medical Images</div>
+        <div class="pub-authors">Edlim, Raharjo, Purwitasari, Dumas · IJIES, 2025</div>
+      </div>
+      <span class="pub-badge q2">Q2</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">5</div>
+      <div class="pub-body">
+        <div class="pub-title">Comparative Analysis of YOLO-Based Object Detection Models for Peritoneal Carcinomatosis</div>
+        <div class="pub-authors">Rochmawati et al. · ICACDS 2024, Springer CCIS</div>
+      </div>
+      <span class="pub-badge conf">Conference</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">6</div>
+      <div class="pub-body">
+        <div class="pub-title">Leveraging Fine-Tuned YOLOv8 with Transfer Learning for Peritoneal Carcinomatosis Detection</div>
+        <div class="pub-authors">Rochmawati et al. · ICVEE 2024, IEEE</div>
+      </div>
+      <span class="pub-badge conf">Conference</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">7</div>
+      <div class="pub-body">
+        <div class="pub-title">AI Assistance for Diagnosis and Surgical Decision-Making in Colorectal Peritoneal Metastases: BIG-RENAPE Pilot Study</div>
+        <div class="pub-authors">Dumont, Raharjo, Dumas et al. · British Journal of Surgery (Under Review)</div>
+      </div>
+      <span class="pub-badge under">Under Review Q1</span>
+    </div>
+    <div class="pub-item">
+      <div class="pub-rank">8</div>
+      <div class="pub-body">
+        <div class="pub-title">Decoding Medical Question Complexity: A Multimodal Approach to Recognise Cognitive-based Assessment</div>
+        <div class="pub-authors">Priambodo, Purwitasari, Dumas, Raharjo · IJIES (Accepted)</div>
+      </div>
+      <span class="pub-badge q2">Q2 Accepted</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="impact-quote">
+    "Bridging the knowledge gap between senior and junior medical practitioners — in real time, at low cost, across two continents."
+  </div>
+  <div class="impact-attr">EKEMI Project Mission · ITS Indonesia &amp; IMT Atlantique France</div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="section-label">The Team</div>
+  <h2 class="section-title">15 researchers · 5 institutions · 2 countries</h2>
+
+  <!-- Institution summary bar -->
+  <div class="inst-bar">
+    <div class="inst-seg pi-seg">
+      <div class="inst-seg-flag">
+        <div class="isf" style="background:#002395;"></div>
+        <div class="isf" style="background:#fff;opacity:0.4;"></div>
+        <div class="isf" style="background:#ED2939;"></div>
+        <div style="width:4px;"></div>
+        <div class="isf" style="background:#C1272D;"></div>
+        <div class="isf" style="background:#fff;opacity:0.4;"></div>
+        <div class="isf" style="background:#C1272D;"></div>
+      </div>
+      <div class="inst-seg-count">2 <span>PIs</span></div>
+      <div class="inst-seg-name">Principal<br>Investigators</div>
+    </div>
+    <div class="inst-seg fr-seg">
+      <div class="inst-seg-flag">
+        <div class="isf" style="background:#002395;"></div>
+        <div class="isf" style="background:#fff;opacity:0.4;"></div>
+        <div class="isf" style="background:#ED2939;"></div>
+      </div>
+      <div class="inst-seg-count">2 <span>members</span></div>
+      <div class="inst-seg-name">IMT Atlantique<br>Nantes</div>
+    </div>
+    <div class="inst-seg ico-seg">
+      <div class="inst-seg-flag">
+        <div class="isf" style="background:#002395;"></div>
+        <div class="isf" style="background:#fff;opacity:0.4;"></div>
+        <div class="isf" style="background:#ED2939;"></div>
+      </div>
+      <div class="inst-seg-count">4 <span>members</span></div>
+      <div class="inst-seg-name">Institut Cancérologie<br>de l'Ouest, Nantes</div>
+    </div>
+    <div class="inst-seg id-seg">
+      <div class="inst-seg-flag">
+        <div class="isf" style="background:#C1272D;"></div>
+        <div class="isf" style="background:#fff;opacity:0.4;"></div>
+        <div class="isf" style="background:#C1272D;"></div>
+      </div>
+      <div class="inst-seg-count">8 <span>members</span></div>
+      <div class="inst-seg-name">Institut Teknologi<br>Sepuluh Nopember</div>
+    </div>
+    <div class="inst-seg id-seg" style="border-top-color:#8a0010;">
+      <div class="inst-seg-flag">
+        <div class="isf" style="background:#C1272D;"></div>
+        <div class="isf" style="background:#fff;opacity:0.4;"></div>
+        <div class="isf" style="background:#C1272D;"></div>
+      </div>
+      <div class="inst-seg-count">1 <span>member</span></div>
+      <div class="inst-seg-name">Universitas Trunojoyo<br>Madura</div>
+    </div>
+  </div>
+
+  <!-- Members grid: 5 cols × 3 rows = 15 -->
+  <div class="members-grid">
+
+    <!-- Row 1: Principal Investigators -->
+    <div class="mcard pi-card">
+      <div class="mcard-pi-badge">Principal Investigator</div>
+      <div class="mcard-avatar av-c-teal">AR</div>
+      <div class="mcard-name">Agus Budi Raharjo</div>
+      <div class="mcard-cred">Ph.D.</div>
+      <div class="mcard-role">Principal Investigator — Indonesian side. AI Development, Medical Technology Evaluation, System Architecture</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+    <div class="mcard pi-card">
+      <div class="mcard-pi-badge">Principal Investigator</div>
+      <div class="mcard-avatar av-c-blue">CD</div>
+      <div class="mcard-name">Cédric Dumas</div>
+      <div class="mcard-cred">Ph.D.</div>
+      <div class="mcard-role">Principal Investigator — French side. Human Factors, UX Research, Medical Technology, Project Supervision</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#002395;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#ED2939;"></div>
+        </div>
+        <div class="mcard-inst-name">IMT Atlantique, Nantes</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-blue">DP</div>
+      <div class="mcard-name">Diana Purwitasari</div>
+      <div class="mcard-cred">Prof.</div>
+      <div class="mcard-role">Researcher. Social Network Analysis, Natural Language Processing, Collaborative Systems</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-slate">AM</div>
+      <div class="mcard-name">Aurélien Milliat</div>
+      <div class="mcard-cred">M.Sc.</div>
+      <div class="mcard-role">Researcher. Experimental Platform Development, LS2N Lab, Interactive Systems</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#002395;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#ED2939;"></div>
+        </div>
+        <div class="mcard-inst-name">IMT Atlantique, Nantes</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-teal">NR</div>
+      <div class="mcard-name">Naim Rochmawati</div>
+      <div class="mcard-cred">M.Sc.</div>
+      <div class="mcard-role">Researcher. YOLO-based Detection, Transfer Learning, Deep Learning Models</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">Universitas Negeri Surabaya</div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="mcard">
+      <div class="mcard-avatar av-c-blue">CF</div>
+      <div class="mcard-name">Chastine Fatichah</div>
+      <div class="mcard-cred">Prof.</div>
+      <div class="mcard-role">Researcher. Medical Image Classification, AI Research, Deep Learning for Healthcare</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-teal">BA</div>
+      <div class="mcard-name">Bilqis Amaliah</div>
+      <div class="mcard-cred">Ph.D.</div>
+      <div class="mcard-role">Researcher. Artificial Intelligence, Pattern Recognition, Medical AI Applications</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-gold">FD</div>
+      <div class="mcard-name">Frédéric Dumont</div>
+      <div class="mcard-cred">M.D., Ph.D.</div>
+      <div class="mcard-role">Surgeon & Researcher. Oncology Surgery, PERIARTY Team Lead, Peritoneal Carcinomatosis Specialist</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#002395;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#ED2939;"></div>
+        </div>
+        <div class="mcard-inst-name">ICO, Nantes</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-red">ET</div>
+      <div class="mcard-name">Emilie Thibaudeau</div>
+      <div class="mcard-cred">M.D.</div>
+      <div class="mcard-role">Surgeon & Researcher. Oncological Surgery, Laparoscopic Endoscopy, KICO Clinical Evaluation</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#002395;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#ED2939;"></div>
+        </div>
+        <div class="mcard-inst-name">ICO, Nantes</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-gold">TV</div>
+      <div class="mcard-name">Timothée Vignaud</div>
+      <div class="mcard-cred">M.D., Ph.D.</div>
+      <div class="mcard-role">Surgeon & Researcher. Colorectal Peritoneal Metastases, BIG-RENAPE Collaboration</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#002395;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#ED2939;"></div>
+        </div>
+        <div class="mcard-inst-name">ICO, Nantes</div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="mcard">
+      <div class="mcard-avatar av-c-slate">CN</div>
+      <div class="mcard-name">Celena Najem</div>
+      <div class="mcard-cred">M.Sc.</div>
+      <div class="mcard-role">Researcher. Clinical Data Analysis, BIG-RENAPE Pilot Study, Surgical Decision Support</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#002395;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#ED2939;"></div>
+        </div>
+        <div class="mcard-inst-name">ICO, Nantes</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-teal">AS</div>
+      <div class="mcard-name">Agustien Siradjuddin Indah</div>
+      <div class="mcard-cred">Ph.D.</div>
+      <div class="mcard-role">Researcher. Artificial Intelligence, Machine Learning, Medical Informatics</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">Universitas Trunojoyo Madura</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-blue">PK</div>
+      <div class="mcard-name">Putu Krisna Andyartha</div>
+      <div class="mcard-cred">M.Sc.</div>
+      <div class="mcard-role">Researcher. Tumor Size Estimation, Depth Analysis, Surgeon-Centered System Design</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-slate">TG</div>
+      <div class="mcard-name">Tegar Ganang Priyambodo</div>
+      <div class="mcard-cred">Researcher</div>
+      <div class="mcard-role">Researcher. Multimodal AI, Cognitive Assessment, Medical Question Complexity Analysis</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mcard-avatar av-c-red">HZ</div>
+      <div class="mcard-name">Hilmi Zharfan Rachmadi</div>
+      <div class="mcard-cred">Researcher</div>
+      <div class="mcard-role">Researcher. Chained CNN, Visual Classification of Peritoneal Carcinomatosis Tumors, ROI Extraction</div>
+      <div class="mcard-inst">
+        <div class="mcard-inst-flag">
+          <div class="mif" style="background:#C1272D;"></div>
+          <div class="mif" style="background:#fff;opacity:0.35;"></div>
+          <div class="mif" style="background:#C1272D;"></div>
+        </div>
+        <div class="mcard-inst-name">ITS, Surabaya</div>
+      </div>
+    </div>
+
+  </div><!-- /members-grid -->
+</section>
+
+<div class="flag-bar">
+  <div class="b"></div><div class="w"></div><div class="r"></div>
+  <div class="red2"></div><div class="white2"></div><div class="red2"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">EKEMI — PHC Nusantara 2024–2026</div>
+  <ul class="footer-links">
+    <li><a href="http://kico.lab-alpro.com" target="_blank">KICO Platform</a></li>
+    <li><a href="http://kimi.lab-alpro.com" target="_blank">KIMI Platform</a></li>
+    <li><a href="https://ficemweb.wixsite.com/ficem" target="_blank">FICEM Network</a></li>
+    <li><a href="https://www.imt-atlantique.fr" target="_blank">IMT Atlantique</a></li>
+  </ul>
+  <div style="font-size:0.72rem;">Submission · France Alumni Indonesia Innovation Challenge 2026</div>
+</footer>
+
+<script>
+  const state = {
+    kico: { current: 0, total: 4, labels: ['Patient Dashboard','Patient Registration','Video Upload & PCI Grid','AI Annotation & Detection'] },
+    kimi: { current: 0, total: 3, labels: ['Discussion Feed','Annotated Case Discussion','AI Recommendation Engine'] }
+  };
+
+  function updateSlider(id) {
+    const s = state[id];
+    const track = document.getElementById('track-' + id);
+    track.style.transform = `translateX(-${s.current * 100}%)`;
+    const dots = document.querySelectorAll('#dots-' + id + ' .sl-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === s.current));
+    document.getElementById('label-' + id).textContent = s.labels[s.current];
+  }
+
+  function slide(id, dir) {
+    const s = state[id];
+    s.current = (s.current + dir + s.total) % s.total;
+    updateSlider(id);
+  }
+
+  function goTo(id, idx) {
+    state[id].current = idx;
+    updateSlider(id);
+  }
+
+  function switchPlatform(id) {
+    document.querySelectorAll('.ptab').forEach((t, i) => {
+      t.classList.toggle('active', (i === 0 && id === 'kico') || (i === 1 && id === 'kimi'));
+    });
+    document.getElementById('slider-kico').style.display = id === 'kico' ? '' : 'none';
+    document.getElementById('slider-kimi').style.display = id === 'kimi' ? '' : 'none';
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    const activeId = document.getElementById('slider-kico').style.display !== 'none' ? 'kico' : 'kimi';
+    if (e.key === 'ArrowRight') slide(activeId, 1);
+    if (e.key === 'ArrowLeft') slide(activeId, -1);
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  document.querySelectorAll('.slider-wrap').forEach(wrap => {
+    wrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    wrap.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const activeId = document.getElementById('slider-kico').style.display !== 'none' ? 'kico' : 'kimi';
+      if (Math.abs(dx) > 50) slide(activeId, dx < 0 ? 1 : -1);
+    }, { passive: true });
+  });
+</script>
+</body>
+</html>
