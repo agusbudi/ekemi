@@ -704,9 +704,11 @@
   }
   .inst-seg:hover { background: rgba(255,255,255,0.05); }
   .inst-seg-flag {
-    display: flex; gap: 2px; margin-bottom: 0.2rem;
+    display: flex; gap: 4px; margin-bottom: 0.2rem; align-items: center;
   }
-  .isf { width: 3px; height: 12px; border-radius: 1px; }
+  /* reuse flag-id / flag-fr inside inst-seg too */
+  .inst-seg-flag .flag-id { width: 22px; height: 14px; }
+  .inst-seg-flag .flag-fr { width: 22px; height: 14px; }
   .inst-seg-name {
     font-family: 'DM Mono', monospace;
     font-size: 0.6rem;
@@ -832,9 +834,38 @@
     margin-top: auto;
   }
   .mcard-inst-flag {
-    display: flex; gap: 1.5px;
+    display: flex; gap: 1.5px; align-items: center;
   }
   .mif { width: 2.5px; height: 10px; border-radius: 0.5px; }
+
+  /* Indonesia flag: horizontal red over white */
+  .flag-id {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 18px;
+    height: 12px;
+    border-radius: 1.5px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .flag-id-top { flex: 1; background: #C1272D; }
+  .flag-id-bot { flex: 1; background: #ffffff; }
+
+  /* France flag: vertical blue-white-red */
+  .flag-fr {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    width: 18px;
+    height: 12px;
+    border-radius: 1.5px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .flag-fr-b { flex: 1; background: #002395; }
+  .flag-fr-w { flex: 1; background: #ffffff; }
+  .flag-fr-r { flex: 1; background: #ED2939; }
   .mcard-inst-name {
     font-family: 'DM Mono', monospace;
     font-size: 0.6rem;
@@ -1348,147 +1379,6 @@
     <div class="slider-wrap">
       <div class="slider-track" id="track-kico">
 
-        <!-- Slide 1: Login / Dashboard -->
-        <div class="slide">
-          <div class="browser-frame">
-            <div class="browser-bar">
-              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
-              <div class="browser-url">kico.lab-alpro.com — Dashboard</div>
-            </div>
-            <div class="browser-content">
-              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
-                <rect width="680" height="400" fill="#1a2235"/>
-                <!-- Sidebar -->
-                <rect x="0" y="0" width="180" height="400" fill="#111827"/>
-                <rect x="16" y="24" width="80" height="18" rx="3" fill="#0A7A8F" opacity="0.9"/>
-                <text x="24" y="37" font-family="monospace" font-size="9" fill="#fff" font-weight="bold">KICO</text>
-                <rect x="16" y="60" width="148" height="32" rx="4" fill="#0A7A8F" opacity="0.25"/>
-                <rect x="28" y="72" width="8" height="8" rx="1" fill="#0A7A8F"/>
-                <rect x="44" y="73" width="60" height="6" rx="2" fill="rgba(255,255,255,0.6)"/>
-                <rect x="16" y="100" width="148" height="28" rx="4" fill="transparent"/>
-                <rect x="28" y="111" width="8" height="8" rx="1" fill="rgba(255,255,255,0.2)"/>
-                <rect x="44" y="112" width="50" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
-                <rect x="16" y="134" width="148" height="28" rx="4" fill="transparent"/>
-                <rect x="28" y="145" width="8" height="8" rx="1" fill="rgba(255,255,255,0.2)"/>
-                <rect x="44" y="146" width="70" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
-                <rect x="16" y="168" width="148" height="28" rx="4" fill="transparent"/>
-                <rect x="28" y="179" width="8" height="8" rx="1" fill="rgba(255,255,255,0.2)"/>
-                <rect x="44" y="180" width="55" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
-                <!-- Avatar at bottom -->
-                <circle cx="34" cy="374" r="12" fill="#0A7A8F" opacity="0.6"/>
-                <rect x="54" y="368" width="60" height="6" rx="2" fill="rgba(255,255,255,0.3)"/>
-                <rect x="54" y="378" width="40" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
-
-                <!-- Main content -->
-                <!-- Header -->
-                <rect x="196" y="16" width="200" height="14" rx="3" fill="rgba(255,255,255,0.12)"/>
-                <text x="200" y="27" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.5)">Page d'accueil — Patient List</text>
-                <rect x="580" y="12" width="84" height="26" rx="4" fill="#0A7A8F"/>
-                <text x="594" y="29" font-family="sans-serif" font-size="9" fill="#fff">+ Add Patient</text>
-                <!-- Stat cards -->
-                <rect x="196" y="48" width="112" height="60" rx="6" fill="#253047" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-                <text x="210" y="68" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">Total Patients</text>
-                <text x="210" y="92" font-family="monospace" font-size="22" fill="#fff" font-weight="bold">0/13</text>
-                <rect x="320" y="48" width="112" height="60" rx="6" fill="#253047" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-                <text x="334" y="68" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">Images Analysed</text>
-                <text x="334" y="92" font-family="monospace" font-size="22" fill="#0A7A8F" font-weight="bold">0</text>
-                <rect x="444" y="48" width="112" height="60" rx="6" fill="#253047" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-                <text x="458" y="68" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.4)">Score PCI Total</text>
-                <text x="458" y="92" font-family="monospace" font-size="22" fill="#C9A84C" font-weight="bold">0</text>
-                <!-- Search bar -->
-                <rect x="196" y="124" width="260" height="28" rx="4" fill="#253047" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-                <text x="210" y="141" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Search patient...</text>
-                <!-- Patient rows -->
-                <rect x="196" y="164" width="468" height="36" rx="4" fill="#253047" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                <circle cx="216" cy="182" r="10" fill="#0A7A8F" opacity="0.5"/>
-                <rect x="234" y="175" width="80" height="7" rx="2" fill="rgba(255,255,255,0.5)"/>
-                <rect x="234" y="186" width="50" height="5" rx="2" fill="rgba(255,255,255,0.2)"/>
-                <rect x="400" y="177" width="40" height="10" rx="10" fill="#0A7A8F" opacity="0.3"/>
-                <text x="406" y="186" font-family="sans-serif" font-size="7" fill="#7DDAEC">Active</text>
-                <rect x="196" y="206" width="468" height="36" rx="4" fill="#1e293b" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-                <circle cx="216" cy="224" r="10" fill="#C9A84C" opacity="0.4"/>
-                <rect x="234" y="217" width="70" height="7" rx="2" fill="rgba(255,255,255,0.4)"/>
-                <rect x="234" y="228" width="45" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
-                <rect x="196" y="248" width="468" height="36" rx="4" fill="#253047" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                <circle cx="216" cy="266" r="10" fill="#ED2939" opacity="0.3"/>
-                <rect x="234" y="259" width="90" height="7" rx="2" fill="rgba(255,255,255,0.5)"/>
-                <rect x="234" y="270" width="55" height="5" rx="2" fill="rgba(255,255,255,0.2)"/>
-                <rect x="196" y="290" width="468" height="36" rx="4" fill="#1e293b" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-                <circle cx="216" cy="308" r="10" fill="#0A7A8F" opacity="0.3"/>
-                <rect x="234" y="301" width="65" height="7" rx="2" fill="rgba(255,255,255,0.4)"/>
-                <rect x="234" y="312" width="50" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
-                <!-- watermark -->
-                <text x="340" y="390" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.08)" text-anchor="middle">Replace with actual KICO screenshot</text>
-              </svg>
-            </div>
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">KICO — Screen 01 / 04</div>
-            <div class="slide-title">Patient Dashboard</div>
-            <p class="slide-desc">The main interface where oncology surgeons manage patient records. Each patient entry tracks examination sessions, uploaded laparoscopic videos, and computed PCI scores over time.</p>
-            <div class="slide-features">
-              <div class="feat">Patient list with session history</div>
-              <div class="feat">Real-time PCI score summary</div>
-              <div class="feat">Quick add / search patients</div>
-              <div class="feat">Deployed locally at ICO for data privacy compliance</div>
-            </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
-          </div>
-        </div>
-
-        <!-- Slide 2: Add Patient modal -->
-        <div class="slide">
-          <div class="browser-frame">
-            <div class="browser-bar">
-              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
-              <div class="browser-url">kico.lab-alpro.com — New Examination</div>
-            </div>
-            <div class="browser-content">
-              <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
-                <rect width="680" height="400" fill="#1a2235"/>
-                <rect x="0" y="0" width="180" height="400" fill="#111827"/>
-                <rect x="16" y="24" width="80" height="18" rx="3" fill="#0A7A8F" opacity="0.9"/>
-                <text x="24" y="37" font-family="monospace" font-size="9" fill="#fff" font-weight="bold">KICO</text>
-                <!-- Dimmed background -->
-                <rect x="180" y="0" width="500" height="400" fill="rgba(0,0,0,0.55)"/>
-                <!-- Modal -->
-                <rect x="240" y="60" width="360" height="280" rx="8" fill="#1e293b" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                <text x="268" y="90" font-family="sans-serif" font-size="13" fill="#fff" font-weight="bold">Ajouter un patient</text>
-                <line x1="240" y1="104" x2="600" y2="104" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-                <!-- Form fields -->
-                <text x="268" y="128" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">IPP du patient *</text>
-                <rect x="268" y="134" width="300" height="26" rx="4" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                <text x="280" y="151" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Patient ID...</text>
-                <text x="268" y="178" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">Type principal *</text>
-                <rect x="268" y="184" width="300" height="26" rx="4" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                <text x="280" y="201" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Select type...</text>
-                <text x="556" y="201" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">▾</text>
-                <text x="268" y="228" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">Sous type *</text>
-                <rect x="268" y="234" width="300" height="26" rx="4" fill="#253047" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                <text x="280" y="251" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">Select sub-type...</text>
-                <text x="556" y="251" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">▾</text>
-                <!-- Buttons -->
-                <rect x="268" y="290" width="80" height="28" rx="4" fill="transparent" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                <text x="296" y="308" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Annuler</text>
-                <rect x="360" y="290" width="80" height="28" rx="4" fill="#0A7A8F"/>
-                <text x="400" y="308" font-family="sans-serif" font-size="9" fill="#fff" text-anchor="middle">Suivant →</text>
-                <text x="420" y="390" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.06)" text-anchor="middle">Replace with actual KICO screenshot</text>
-              </svg>
-            </div>
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">KICO — Screen 02 / 04</div>
-            <div class="slide-title">Patient Registration</div>
-            <p class="slide-desc">Surgeons register a new patient examination with tumour type classification. The structured intake form ensures consistent data entry across all examination sessions at ICO.</p>
-            <div class="slide-features">
-              <div class="feat">Tumour type and sub-type classification</div>
-              <div class="feat">Linked to patient IPP identifier</div>
-              <div class="feat">Iteratively designed through surgeon feedback</div>
-            </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
-          </div>
-        </div>
-
         <!-- Slide 3: Video upload -->
         <div class="slide">
           <div class="browser-frame">
@@ -1539,7 +1429,7 @@
             </div>
           </div>
           <div class="slide-info">
-            <div class="slide-num">KICO — Screen 03 / 04</div>
+            <div class="slide-num">KICO — Screen 01 / 02</div>
             <div class="slide-title">Video Upload &amp; PCI Grid</div>
             <p class="slide-desc">Surgeons upload laparoscopic endoscopic videos which KICO processes through frame-stitching and YOLO detection. The PCI region grid provides visual feedback on tumour distribution across anatomical zones.</p>
             <div class="slide-features">
@@ -1547,7 +1437,6 @@
               <div class="feat">13-region PCI grid mapped to peritoneal anatomy</div>
               <div class="feat">Automated frame stitching into panoramic view</div>
             </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
           </div>
         </div>
 
@@ -1622,7 +1511,7 @@
             </div>
           </div>
           <div class="slide-info">
-            <div class="slide-num">KICO — Screen 04 / 04</div>
+            <div class="slide-num">KICO — Screen 02 / 02</div>
             <div class="slide-title">AI Annotation &amp; Detection</div>
             <p class="slide-desc">The core diagnostic view where YOLOv11S detects peritoneal carcinomatosis nodules in real time. Bounding boxes with confidence scores, semantic segmentation masks, and automated tumour size estimation give surgeons an AI co-pilot for PCI scoring.</p>
             <div class="slide-features">
@@ -1631,7 +1520,6 @@
               <div class="feat">Automated PCI score estimation per region</div>
               <div class="feat">Manual annotation tools for surgeon override</div>
             </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KICO screenshot here to replace this placeholder</div>
           </div>
         </div>
 
@@ -1732,7 +1620,6 @@
               <div class="feat gold">Used by doctors in France and medical students at ITS Indonesia</div>
               <div class="feat gold">Voting system surfaces best interpretations</div>
             </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KIMI screenshot here to replace this placeholder</div>
           </div>
         </div>
 
@@ -1821,7 +1708,6 @@
               <div class="feat gold">Cross-country discussion (France ↔ Indonesia)</div>
               <div class="feat gold">Best answer flagged by community voting</div>
             </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KIMI screenshot here to replace this placeholder</div>
           </div>
         </div>
 
@@ -1896,7 +1782,6 @@
               <div class="feat gold">Confidence-scored matches with direct links</div>
               <div class="feat gold">Deployed for ITS medical faculty coursework</div>
             </div>
-            <div class="upload-hint">📷 &nbsp;Paste your actual KIMI screenshot here to replace this placeholder</div>
           </div>
         </div>
 
@@ -1926,7 +1811,7 @@
     <div class="pub-item">
       <div class="pub-rank">1</div>
       <div class="pub-body">
-        <div class="pub-title">Deep Learning-Based Lesion Detection in Endoscopy: A Systematic Literature Review</div>
+        <a href="https://www.scopus.com/pages/publications/105001083978" target="_blank"><div class="pub-title">Deep Learning-Based Lesion Detection in Endoscopy: A Systematic Literature Review</div></a>
         <div class="pub-authors">Rochmawati, Fatichah, Amaliah, Raharjo, Dumont, Thibaudeau, Dumas · IEEE Access, 2025</div>
       </div>
       <span class="pub-badge q1">Q1</span>
@@ -1934,7 +1819,7 @@
     <div class="pub-item">
       <div class="pub-rank">2</div>
       <div class="pub-body">
-        <div class="pub-title">Peritoneal Carcinomatosis Detection Based on Improved YOLOv8 With Attention Mechanism and Optimized Backbone Integration</div>
+        <a href="" target="_blank"></a><div class="pub-title">Peritoneal Carcinomatosis Detection Based on Improved YOLOv8 With Attention Mechanism and Optimized Backbone Integration</div>
         <div class="pub-authors">Rochmawati, Fatichah, Amaliah, Raharjo, Dumont, Thibaudeau, Dumas · IEEE Access, 2026</div>
       </div>
       <span class="pub-badge q1">Q1</span>
@@ -1942,7 +1827,7 @@
     <div class="pub-item">
       <div class="pub-rank">3</div>
       <div class="pub-body">
-        <div class="pub-title">Estimating Tumor Size on 2D Images of Non-Uniform Body Cavity with Object Detection and Depth Analysis</div>
+        <a href="" target="_blank"></a><div class="pub-title">Estimating Tumor Size on 2D Images of Non-Uniform Body Cavity with Object Detection and Depth Analysis</div>
         <div class="pub-authors">Andyartha, Raharjo, Purwitasari, Dumont, Thibaudeau, Dumas · IJIES, 2025</div>
       </div>
       <span class="pub-badge q2">Q2</span>
@@ -1950,7 +1835,7 @@
     <div class="pub-item">
       <div class="pub-rank">4</div>
       <div class="pub-body">
-        <div class="pub-title">Retrieval System in Web-based Platform with Limited Resource Environment Using Compact Features of Medical Images</div>
+        <a href="https://www.scopus.com/pages/publications/105004995558" target="_blank"><div class="pub-title">Retrieval System in Web-based Platform with Limited Resource Environment Using Compact Features of Medical Images</div></a>
         <div class="pub-authors">Edlim, Raharjo, Purwitasari, Dumas · IJIES, 2025</div>
       </div>
       <span class="pub-badge q2">Q2</span>
@@ -1958,7 +1843,7 @@
     <div class="pub-item">
       <div class="pub-rank">5</div>
       <div class="pub-body">
-        <div class="pub-title">Comparative Analysis of YOLO-Based Object Detection Models for Peritoneal Carcinomatosis</div>
+        <a href="https://www.scopus.com/pages/publications/85208024687" target="_blank"><div class="pub-title">Comparative Analysis of YOLO-Based Object Detection Models for Peritoneal Carcinomatosis</div></a>
         <div class="pub-authors">Rochmawati et al. · ICACDS 2024, Springer CCIS</div>
       </div>
       <span class="pub-badge conf">Conference</span>
@@ -1966,7 +1851,7 @@
     <div class="pub-item">
       <div class="pub-rank">6</div>
       <div class="pub-body">
-        <div class="pub-title">Leveraging Fine-Tuned YOLOv8 with Transfer Learning for Peritoneal Carcinomatosis Detection</div>
+        <a href="https://www.scopus.com/pages/publications/85217012577" target="_blank"><div class="pub-title">Leveraging Fine-Tuned YOLOv8 with Transfer Learning for Peritoneal Carcinomatosis Detection</div></a>
         <div class="pub-authors">Rochmawati et al. · ICVEE 2024, IEEE</div>
       </div>
       <span class="pub-badge conf">Conference</span>
@@ -2007,49 +1892,36 @@
   <div class="inst-bar">
     <div class="inst-seg pi-seg">
       <div class="inst-seg-flag">
-        <div class="isf" style="background:#002395;"></div>
-        <div class="isf" style="background:#fff;opacity:0.4;"></div>
-        <div class="isf" style="background:#ED2939;"></div>
-        <div style="width:4px;"></div>
-        <div class="isf" style="background:#C1272D;"></div>
-        <div class="isf" style="background:#fff;opacity:0.4;"></div>
-        <div class="isf" style="background:#C1272D;"></div>
+        <div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div>
+        <div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div>
       </div>
       <div class="inst-seg-count">2 <span>PIs</span></div>
       <div class="inst-seg-name">Principal<br>Investigators</div>
     </div>
     <div class="inst-seg fr-seg">
       <div class="inst-seg-flag">
-        <div class="isf" style="background:#002395;"></div>
-        <div class="isf" style="background:#fff;opacity:0.4;"></div>
-        <div class="isf" style="background:#ED2939;"></div>
+        <div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div>
       </div>
       <div class="inst-seg-count">2 <span>members</span></div>
       <div class="inst-seg-name">IMT Atlantique<br>Nantes</div>
     </div>
     <div class="inst-seg ico-seg">
       <div class="inst-seg-flag">
-        <div class="isf" style="background:#002395;"></div>
-        <div class="isf" style="background:#fff;opacity:0.4;"></div>
-        <div class="isf" style="background:#ED2939;"></div>
+        <div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div>
       </div>
       <div class="inst-seg-count">4 <span>members</span></div>
       <div class="inst-seg-name">Institut Cancérologie<br>de l'Ouest, Nantes</div>
     </div>
     <div class="inst-seg id-seg">
       <div class="inst-seg-flag">
-        <div class="isf" style="background:#C1272D;"></div>
-        <div class="isf" style="background:#fff;opacity:0.4;"></div>
-        <div class="isf" style="background:#C1272D;"></div>
+        <div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div>
       </div>
       <div class="inst-seg-count">8 <span>members</span></div>
       <div class="inst-seg-name">Institut Teknologi<br>Sepuluh Nopember</div>
     </div>
     <div class="inst-seg id-seg" style="border-top-color:#8a0010;">
       <div class="inst-seg-flag">
-        <div class="isf" style="background:#C1272D;"></div>
-        <div class="isf" style="background:#fff;opacity:0.4;"></div>
-        <div class="isf" style="background:#C1272D;"></div>
+        <div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div>
       </div>
       <div class="inst-seg-count">1 <span>member</span></div>
       <div class="inst-seg-name">Universitas Trunojoyo<br>Madura</div>
@@ -2067,11 +1939,7 @@
       <div class="mcard-cred">Ph.D.</div>
       <div class="mcard-role">Principal Investigator — Indonesian side. AI Development, Medical Technology Evaluation, System Architecture</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2083,11 +1951,7 @@
       <div class="mcard-cred">Ph.D.</div>
       <div class="mcard-role">Principal Investigator — French side. Human Factors, UX Research, Medical Technology, Project Supervision</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#002395;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#ED2939;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div></div>
         <div class="mcard-inst-name">IMT Atlantique, Nantes</div>
       </div>
     </div>
@@ -2098,11 +1962,7 @@
       <div class="mcard-cred">Prof.</div>
       <div class="mcard-role">Researcher. Social Network Analysis, Natural Language Processing, Collaborative Systems</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2113,11 +1973,7 @@
       <div class="mcard-cred">M.Sc.</div>
       <div class="mcard-role">Researcher. Experimental Platform Development, LS2N Lab, Interactive Systems</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#002395;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#ED2939;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div></div>
         <div class="mcard-inst-name">IMT Atlantique, Nantes</div>
       </div>
     </div>
@@ -2128,11 +1984,7 @@
       <div class="mcard-cred">M.Sc.</div>
       <div class="mcard-role">Researcher. YOLO-based Detection, Transfer Learning, Deep Learning Models</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">Universitas Negeri Surabaya</div>
       </div>
     </div>
@@ -2144,11 +1996,7 @@
       <div class="mcard-cred">Prof.</div>
       <div class="mcard-role">Researcher. Medical Image Classification, AI Research, Deep Learning for Healthcare</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2159,11 +2007,7 @@
       <div class="mcard-cred">Ph.D.</div>
       <div class="mcard-role">Researcher. Artificial Intelligence, Pattern Recognition, Medical AI Applications</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2174,11 +2018,7 @@
       <div class="mcard-cred">M.D., Ph.D.</div>
       <div class="mcard-role">Surgeon & Researcher. Oncology Surgery, PERIARTY Team Lead, Peritoneal Carcinomatosis Specialist</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#002395;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#ED2939;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div></div>
         <div class="mcard-inst-name">ICO, Nantes</div>
       </div>
     </div>
@@ -2189,11 +2029,7 @@
       <div class="mcard-cred">M.D.</div>
       <div class="mcard-role">Surgeon & Researcher. Oncological Surgery, Laparoscopic Endoscopy, KICO Clinical Evaluation</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#002395;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#ED2939;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div></div>
         <div class="mcard-inst-name">ICO, Nantes</div>
       </div>
     </div>
@@ -2204,11 +2040,7 @@
       <div class="mcard-cred">M.D., Ph.D.</div>
       <div class="mcard-role">Surgeon & Researcher. Colorectal Peritoneal Metastases, BIG-RENAPE Collaboration</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#002395;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#ED2939;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div></div>
         <div class="mcard-inst-name">ICO, Nantes</div>
       </div>
     </div>
@@ -2220,11 +2052,7 @@
       <div class="mcard-cred">M.Sc.</div>
       <div class="mcard-role">Researcher. Clinical Data Analysis, BIG-RENAPE Pilot Study, Surgical Decision Support</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#002395;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#ED2939;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-fr"><div class="flag-fr-b"></div><div class="flag-fr-w"></div><div class="flag-fr-r"></div></div></div>
         <div class="mcard-inst-name">ICO, Nantes</div>
       </div>
     </div>
@@ -2235,11 +2063,7 @@
       <div class="mcard-cred">Ph.D.</div>
       <div class="mcard-role">Researcher. Artificial Intelligence, Machine Learning, Medical Informatics</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">Universitas Trunojoyo Madura</div>
       </div>
     </div>
@@ -2250,11 +2074,7 @@
       <div class="mcard-cred">M.Sc.</div>
       <div class="mcard-role">Researcher. Tumor Size Estimation, Depth Analysis, Surgeon-Centered System Design</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2265,11 +2085,7 @@
       <div class="mcard-cred">Researcher</div>
       <div class="mcard-role">Researcher. Multimodal AI, Cognitive Assessment, Medical Question Complexity Analysis</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2280,11 +2096,7 @@
       <div class="mcard-cred">Researcher</div>
       <div class="mcard-role">Researcher. Chained CNN, Visual Classification of Peritoneal Carcinomatosis Tumors, ROI Extraction</div>
       <div class="mcard-inst">
-        <div class="mcard-inst-flag">
-          <div class="mif" style="background:#C1272D;"></div>
-          <div class="mif" style="background:#fff;opacity:0.35;"></div>
-          <div class="mif" style="background:#C1272D;"></div>
-        </div>
+        <div class="mcard-inst-flag"><div class="flag-id"><div class="flag-id-top"></div><div class="flag-id-bot"></div></div></div>
         <div class="mcard-inst-name">ITS, Surabaya</div>
       </div>
     </div>
@@ -2311,7 +2123,7 @@
 
 <script>
   const state = {
-    kico: { current: 0, total: 4, labels: ['Patient Dashboard','Patient Registration','Video Upload & PCI Grid','AI Annotation & Detection'] },
+    kico: { current: 0, total: 2, labels: ['Video Upload & PCI Grid','AI Annotation & Detection'] },
     kimi: { current: 0, total: 3, labels: ['Discussion Feed','Annotated Case Discussion','AI Recommendation Engine'] }
   };
 
